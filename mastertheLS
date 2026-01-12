@@ -1,0 +1,1 @@
+ls -At --group-directories-first | sed 's/$/\//' | paste -sd ',' -
