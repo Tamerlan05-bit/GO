@@ -21,7 +21,6 @@ echo "699607"
 echo "Blue Honda"
 
 # 4. Три других главных подозреваемых (по фамилии в алфавитном порядке)
-echo "Aron Pilhofer"
+echo "Joe Germuska"
+echo "Hellen Maher"
 echo "Erika Owens"
-echo "Heather Billings"
-
