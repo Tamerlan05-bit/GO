@@ -36,6 +36,6 @@ func PrintCombN(n int) {
 			comb[j] = comb[j-1] + 1
 		}
 	}
-	backtrack(0,0)
+	backtrack(0, 0)
 	z01.PrintRune('\n')
 }
