@@ -7,23 +7,22 @@ func PrintComb2() {
 		for j := '0'; j <= '9'; j++ {
 			for k := i; k <= '9'; k++ {
 				for z := '0'; z <= '9'; z++ {
-					if k*10+z-'0' > i*10+j-'0' {
+					// Проверка, что вторая пара больше первой
+					if k > i || (k == i && z > j) {
 						z01.PrintRune(i)
 						z01.PrintRune(j)
 						z01.PrintRune(' ')
 						z01.PrintRune(k)
 						z01.PrintRune(z)
-
-						if i == '9' && j == '8' && k == '9' && z == '9' {
-							break
+						// Ставим запятую и пробел, кроме последней комбинации
+						if !(i == '9' && j == '8' && k == '9' && z == '9') {
+							z01.PrintRune(',')
+							z01.PrintRune(' ')
 						}
-
-						z01.PrintRune(',')
-						z01.PrintRune(' ')
 					}
 				}
 			}
 		}
-		z01.PrintRune('\n')
 	}
+	z01.PrintRune('\n')
 }
