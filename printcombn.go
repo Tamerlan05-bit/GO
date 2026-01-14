@@ -4,38 +4,42 @@ import "github.com/01-edu/z01"
 
 func PrintCombN(n int) {
 	if n <= 0 || n >= 10 {
+		z01.PrintRune('\n')
 		return
 	}
+
+	digits := []rune{'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'}
 	comb := make([]int, n)
-	for i := 0; i < n; i++ {
-		comb[i] = i
-	}
 
-	for {
-		// Печатаем текущую комбинацию
+	isLast := func() bool {
+		start := 10 - n
 		for i := 0; i < n; i++ {
-			z01.PrintRune(rune(comb[i] + '0'))
+			if comb[i] != start+i {
+				return false
+			}
+		}
+		return true
+	}
+
+	var backtrack func(pos int, start int)
+	backtrack = func(pos int, start int) {
+		if pos == n {
+			for i := 0; i < n; i++ {
+				z01.PrintRune(digits[comb[i]])
+			}
+			if !isLast() {
+				z01.PrintRune(',')
+				z01.PrintRune(' ')
+			}
+			return
 		}
 
-		// Проверяем, нужно ли ставить запятую и пробел
-		if comb[0] != 10-n {
-			z01.PrintRune(',')
-			z01.PrintRune(' ')
-		}
-
-		// Генерация следующей комбинации
-		i := n - 1
-		for i >= 0 && comb[i] == 10-n+i {
-			i--
-		}
-		if i < 0 {
-			break
-		}
-		comb[i]++
-		for j := i + 1; j < n; j++ {
-			comb[j] = comb[j-1] + 1
+		for d := start; d <= 10-(n-pos); d++ {
+			comb[pos] = d
+			backtrack(pos+1, d+1)
 		}
 	}
+
 	backtrack(0, 0)
 	z01.PrintRune('\n')
 }
