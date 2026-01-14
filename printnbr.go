@@ -18,4 +18,3 @@ func PrintNbr(n int) {
 	}
 	z01.PrintRune(rune(n%10 + '0'))
 }
-
