@@ -8,10 +8,7 @@ func PrintComb2() {
 			for k := i; k <= '9'; k++ {
 				for z := '0'; z <= '9'; z++ {
 
-					if i == k && z <= j {
-						continue
-					}
-
+					if k*10+z- '0' > i*10+j- '0' {
 					z01.PrintRune(i)
 					z01.PrintRune(j)
 					z01.PrintRune(' ')
@@ -19,8 +16,7 @@ func PrintComb2() {
 					z01.PrintRune(z)
 
 					if i == '9' && j == '8' && k == '9' && z == '9' {
-						z01.PrintRune('\n')
-						return
+                                           break
 					}
 
 					z01.PrintRune(',')
@@ -29,4 +25,5 @@ func PrintComb2() {
 			}
 		}
 	}
+        z01.PrintRune('\n')
 }
