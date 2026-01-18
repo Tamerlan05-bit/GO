@@ -26,13 +26,13 @@ func FindNextPrime(nb int) int {
 	}
 
 	if nb%2 == 0 {
-		nb++ // начинаем с нечётного числа
+		nb++
 	}
 
 	for {
 		if IsPrime(nb) {
 			return nb
 		}
-		nb += 2 // пропускаем чётные числа
+		nb += 2
 	}
 }
