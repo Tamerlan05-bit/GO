@@ -10,15 +10,11 @@ func main() {
 	// Loop through all arguments except the program name
 	for i := 1; i < len(os.Args); i++ {
 		arg := os.Args[i]
-		// Print the argument character by character
+		// Print each character of the argument
 		for _, r := range arg {
 			z01.PrintRune(r)
 		}
-		// Print a space if it's not the last argument
-		if i != len(os.Args)-1 {
-			z01.PrintRune(' ')
-		}
+		// Print newline after each argument
+		z01.PrintRune('\n')
 	}
-	// Print newline at the end
-	z01.PrintRune('\n')
 }
