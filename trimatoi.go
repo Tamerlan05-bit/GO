@@ -5,10 +5,9 @@ func TrimAtoi(s string) int {
 	result := 0
 	started := false
 
-	for i, r := range s {
-		if !started && r == '-' && i == 0 {
+	for _, r := range s {
+		if !started && r == '-' {
 			sign = -1
-			started = true
 			continue
 		}
 
