@@ -1,6 +1,6 @@
 package piscine
 
-func isValidBase(base string) bool {
+func isValidBaseAtoi(base string) bool {
 	if len(base) < 2 {
 		return false
 	}
@@ -24,7 +24,7 @@ func indexInBase(r rune, base string) int {
 }
 
 func AtoiBase(s string, base string) int {
-	if !isValidBase(base) {
+	if !isValidBaseAtoi(base) {
 		return 0
 	}
 
@@ -34,7 +34,6 @@ func AtoiBase(s string, base string) int {
 	for _, r := range s {
 		pos := indexInBase(r, base)
 		if pos == -1 {
-			// invalid character in s → return 0
 			return 0
 		}
 		result = result*baseLen + pos
