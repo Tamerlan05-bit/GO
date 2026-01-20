@@ -1,10 +1,16 @@
 package main
 
 import (
-	"fmt"
 	"os"
+
+	"github.com/01-edu/z01"
 )
 
 func main() {
-	fmt.Println(os.Args[0])
+	name := os.Args[0]
+
+	for _, r := range name {
+		z01.PrintRune(r)
+	}
+	z01.PrintRune('\n')
 }
