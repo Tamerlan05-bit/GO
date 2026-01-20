@@ -7,22 +7,24 @@ func TrimAtoi(s string) int {
 
 	sign := 1
 	result := 0
-	started := false
+	i := 0
 
-	for i, r := range s {
-		if i == 0 && r == '-' { // sign only allowed at the very beginning
-			sign = -1
-			started = true
-			continue
-		}
+	// handle optional '-' only at the very beginning
+	if s[0] == '-' {
+		sign = -1
+		i++
+	}
+
+	if i >= len(s) || s[i] < '0' || s[i] > '9' {
+		// first character after optional '-' must be a digit
+		return 0
+	}
+
+	for ; i < len(s); i++ {
+		r := s[i]
 		if r >= '0' && r <= '9' {
 			result = result*10 + int(r-'0')
-			started = true
 		} else {
-			// first character is not digit or '-', invalid
-			if !started {
-				return 0
-			}
 			// stop parsing after digits end
 			break
 		}
