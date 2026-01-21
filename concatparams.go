@@ -1,3 +1,5 @@
+package piscine
+
 func ConcatParams(args []string) string {
 	result := ""
 	for i, arg := range args {
