@@ -15,14 +15,14 @@ func mirrorVowels(s string) string {
 	runes := []rune(s)
 	vowels := []rune{}
 
-	// collect vowels
+	// Collect all vowels
 	for _, r := range runes {
 		if isVowel(r) {
 			vowels = append(vowels, r)
 		}
 	}
 
-	// replace vowels in reverse order
+	// Replace vowels in reverse order
 	j := len(vowels) - 1
 	for i := 0; i < len(runes); i++ {
 		if isVowel(runes[i]) {
@@ -34,12 +34,6 @@ func mirrorVowels(s string) string {
 	return string(runes)
 }
 
-func printStr(s string) {
-	for _, r := range s {
-		z01.PrintRune(r)
-	}
-}
-
 func main() {
 	args := os.Args[1:]
 
@@ -48,14 +42,21 @@ func main() {
 		return
 	}
 
+	// Step 1: concatenate all arguments with spaces
+	all := ""
 	for i, arg := range args {
-		result := mirrorVowels(arg)
-		printStr(result)
-
+		all += arg
 		if i != len(args)-1 {
-			z01.PrintRune(' ')
+			all += " "
 		}
 	}
 
+	// Step 2: mirror vowels in the full string
+	result := mirrorVowels(all)
+
+	// Step 3: print
+	for _, r := range result {
+		z01.PrintRune(r)
+	}
 	z01.PrintRune('\n')
 }
