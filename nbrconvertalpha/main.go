@@ -26,6 +26,11 @@ func main() {
 		args = args[1:]
 	}
 
+	// 🚨 If no arguments, print nothing
+	if len(args) == 0 {
+		return
+	}
+
 	for _, arg := range args {
 		n := isNumber(arg)
 
@@ -34,11 +39,11 @@ func main() {
 			continue
 		}
 
-		letter := rune('a' + n - 1)
 		if upper {
-			letter = rune('A' + n - 1)
+			z01.PrintRune(rune('A' + n - 1))
+		} else {
+			z01.PrintRune(rune('a' + n - 1))
 		}
-		z01.PrintRune(letter)
 	}
 
 	z01.PrintRune('\n')
