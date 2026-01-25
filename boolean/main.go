@@ -1,6 +1,10 @@
-package boolean
+package main
 
-import "github.com/01-edu/z01"
+import (
+	"os"
+
+	"github.com/01-edu/z01"
+)
 
 func printStr(s string) {
 	for _, r := range s {
@@ -9,18 +13,16 @@ func printStr(s string) {
 	z01.PrintRune('\n')
 }
 
-func isEven(nbr int) boolean {
-	if even(nbr) == 1 {
-		return yes
-	} else {
-		return no
-	}
+func isEven(nbr int) bool {
+	return nbr%2 == 0
 }
 
 func main() {
-	if isEven(lengthOfArg) == 1 {
-		printStr(EvenMsg)
+	argCount := len(os.Args) - 1
+
+	if isEven(argCount) {
+		printStr("I have an even number of arguments")
 	} else {
-		printStr(OddMsg)
+		printStr("I have an odd number of arguments")
 	}
 }
