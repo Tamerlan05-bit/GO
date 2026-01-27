@@ -13,8 +13,37 @@ func setPoint(ptr *point) {
 }
 
 func main() {
-	s := "x = 42, y = 21\n"
-	for _, c := range s {
-		z01.PrintRune(c)
+	points := &point{}
+	setPoint(points)
+
+	// Print 'x = ' dynamically
+	z01.PrintRune('x')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+
+	// Print the number '42' dynamically (for points.x)
+	num := points.x
+	if num >= 10 {
+		z01.PrintRune(rune(num/10 + '0')) // Print tens digit
 	}
+	z01.PrintRune(rune(num%10 + '0')) // Print ones digit
+
+	// Print ', y = ' dynamically
+	z01.PrintRune(',')
+	z01.PrintRune(' ')
+	z01.PrintRune('y')
+	z01.PrintRune(' ')
+	z01.PrintRune('=')
+	z01.PrintRune(' ')
+
+	// Print the number '21' dynamically (for points.y)
+	num = points.y
+	if num >= 10 {
+		z01.PrintRune(rune(num/10 + '0')) // Print tens digit
+	}
+	z01.PrintRune(rune(num%10 + '0')) // Print ones digit
+
+	// Print newline
+	z01.PrintRune('\n')
 }
