@@ -7,33 +7,39 @@ import (
 
 func main() {
 	args := os.Args[1:]
-	if len(args) < 2 || args[0] != "-c" {
+	if len(args) < 3 || args[0] != "-c" {
 		return
 	}
-	count := 0
-	fmt.Sscanf(args[1], "%d", &count)
-	files := args[2:]
-	errorOccurred := false
 
-	for i, name := range files {
+	n := 0
+	fmt.Sscanf(args[1], "%d", &n)
+	files := args[2:]
+	hasError := false
+	printed := false
+
+	for _, name := range files {
 		data, err := os.ReadFile(name)
+		if err != nil {
+			fmt.Printf("%s\n", err.Error())
+			hasError = true
+			continue
+		}
+
 		if len(files) > 1 {
-			if i > 0 {
+			if printed {
 				fmt.Printf("\n")
 			}
 			fmt.Printf("==> %s <==\n", name)
+			printed = true
 		}
-		if err != nil {
-			fmt.Printf("%s\n", err.Error())
-			errorOccurred = true
-			continue
+
+		if n > len(data) {
+			n = len(data)
 		}
-		if count > len(data) {
-			count = len(data)
-		}
-		fmt.Printf("%s", data[len(data)-count:])
+		fmt.Printf("%s", data[len(data)-n:])
 	}
-	if errorOccurred {
+
+	if hasError {
 		os.Exit(1)
 	}
 }
