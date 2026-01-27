@@ -6,40 +6,84 @@ import (
 )
 
 func main() {
-	args := os.Args[1:]
-	if len(args) < 3 || args[0] != "-c" {
+	args := os.Args
+	if len(args) < 4 {
 		return
 	}
 
-	n := 0
-	fmt.Sscanf(args[1], "%d", &n)
-	files := args[2:]
-	hasError := false
-	printed := false
+	if args[1] != "-c" {
+		return
+	}
 
-	for _, name := range files {
-		data, err := os.ReadFile(name)
+	reqBytes := StrConv(args[2])
+	exitStatus := 0
+	printHeaders := len(args) > 4
+
+	for i := 3; i < len(args); i++ {
+		filename := args[i]
+		file, err := os.Open(filename)
 		if err != nil {
-			fmt.Printf("%s\n", err.Error())
-			hasError = true
+			fmt.Fprintf(os.Stderr, "%v\n", err)
+			exitStatus = 1
 			continue
 		}
 
-		if len(files) > 1 {
-			if printed {
+		fileInfo, err := os.Stat(filename)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%v\n", err)
+			exitStatus = 1
+			file.Close()
+			continue
+		}
+
+		if printHeaders {
+			if i > 3 {
 				fmt.Printf("\n")
 			}
-			fmt.Printf("==> %s <==\n", name)
-			printed = true
+			fmt.Printf("==> %s <==\n", filename)
 		}
 
-		if n > len(data) {
-			n = len(data)
+		fileSize := fileInfo.Size()
+		var offset int64
+		if int64(reqBytes) > fileSize {
+			offset = 0
+		} else {
+			offset = fileSize - int64(reqBytes)
 		}
-		fmt.Printf("%s", data[len(data)-n:])
+
+		_, err = file.Seek(offset, 0)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "%v\n", err)
+			exitStatus = 1
+			file.Close()
+			continue
+		}
+
+		bytesToRead := fileSize - offset
+		buf := make([]byte, bytesToRead)
+		n, err := file.Read(buf)
+		if err != nil && fileSize != 0 {
+			if n == 0 {
+				fmt.Fprintf(os.Stderr, "%v\n", err)
+				exitStatus = 1
+			}
+		}
+
+		fmt.Printf("%s", string(buf[:n]))
+		file.Close()
 	}
 
-	if hasError {
+	if exitStatus != 0 {
 		os.Exit(1)
 	}
+}
+
+// StrConv converts a string of digits to int
+func StrConv(s string) int {
+	runes := []rune(s)
+	res := 0
+	for _, ch := range runes {
+		res = res*10 + int(ch-'0')
+	}
+	return res
 }
