@@ -16,7 +16,6 @@ func printStr(s string) {
 func main() {
 	args := os.Args[1:]
 
-	// Если аргументов нет — читаем stdin и пишем в stdout
 	if len(args) == 0 {
 		io.Copy(os.Stdout, os.Stdin)
 		return
@@ -25,9 +24,7 @@ func main() {
 	for _, name := range args {
 		file, err := os.Open(name)
 		if err != nil {
-			printStr("ERROR: open ")
-			printStr(name)
-			printStr(": ")
+			printStr("ERROR: ")
 			printStr(err.Error())
 			printStr("\n")
 			os.Exit(1)
