@@ -8,28 +8,32 @@ type point struct {
 }
 
 func setPoint(ptr *point) {
-	ptr.x = len("..........................................")
-	ptr.y = len(".....................")
+	ptr.x = 42
+	ptr.y = 21
+}
+
+func printNumber(n int) {
+	if n >= 10 {
+		printNumber(n / 10)
+	}
+	z01.PrintRune(rune(n%10 + '0'))
 }
 
 func main() {
 	points := &point{}
-
 	setPoint(points)
 
 	z01.PrintRune('x')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.PrintRune('4')
-	z01.PrintRune('2')
+	printNumber(points.x)
 	z01.PrintRune(',')
 	z01.PrintRune(' ')
 	z01.PrintRune('y')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
-	z01.PrintRune('2')
-	z01.PrintRune('1')
+	printNumber(points.y)
 	z01.PrintRune('\n')
 }
