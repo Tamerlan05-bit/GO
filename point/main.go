@@ -13,23 +13,25 @@ func setPoint(ptr *point) {
 }
 
 func main() {
-	p := &point{}
-	setPoint(p)
+	points := &point{}
+	setPoint(points)
 
-	s := "x = , y = \n"
-	values := []int{p.x, p.y}
-	i := 0
+	// Printing the string with calculated digits
+	printString := "x = , y = \n"
+	digits := []int{points.x, points.y}
+	digitIndex := 0
 
-	for _, c := range s {
-		if c == ',' || c == '\n' || c == 'x' || c == 'y' || c == ' ' || c == '=' {
-			z01.PrintRune(c)
+	for _, char := range printString {
+		if char == ',' || char == '\n' || char == ' ' || char == '=' || char == 'x' || char == 'y' {
+			z01.PrintRune(char)
 		} else {
-			n := values[i]
-			if n >= 10 {
-				z01.PrintRune('0' + rune(n/10))
+			// Extract digits for the number
+			num := digits[digitIndex]
+			if num >= 10 {
+				z01.PrintRune(rune(num/10 + '0'))  // Print tens digit
 			}
-			z01.PrintRune('0' + rune(n%10))
-			i++
+			z01.PrintRune(rune(num%10 + '0'))  // Print ones digit
+			digitIndex++
 		}
 	}
 }
