@@ -28,9 +28,9 @@ func main() {
 			// Extract digits for the number
 			num := digits[digitIndex]
 			if num >= 10 {
-				z01.PrintRune(rune(num/10 + '0'))  // Print tens digit
+				z01.PrintRune(rune(num/10 + '0')) // Print tens digit
 			}
-			z01.PrintRune(rune(num%10 + '0'))  // Print ones digit
+			z01.PrintRune(rune(num%10 + '0')) // Print ones digit
 			digitIndex++
 		}
 	}
