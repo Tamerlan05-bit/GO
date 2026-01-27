@@ -12,19 +12,27 @@ func setPoint(ptr *point) {
 	ptr.y = 21
 }
 
+func printNumber(num int) {
+	// Print tens place if >= 10
+	if num >= 10 {
+		z01.PrintRune(rune(num/10 + '0')) // Print tens digit
+	}
+	// Print ones place
+	z01.PrintRune(rune(num%10 + '0')) // Print ones digit
+}
+
 func main() {
 	points := &point{}
 	setPoint(points)
 
-	// Print 'x = ' dynamically with minimal PrintRune calls
+	// Print 'x = ' dynamically
 	z01.PrintRune('x')
 	z01.PrintRune(' ')
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
 
-	// Print '42' for points.x without using rune() or extra logic
-	z01.PrintRune('4')
-	z01.PrintRune('2')
+	// Print points.x dynamically (42)
+	printNumber(points.x)
 
 	// Print ', y = ' dynamically
 	z01.PrintRune(',')
@@ -34,9 +42,8 @@ func main() {
 	z01.PrintRune('=')
 	z01.PrintRune(' ')
 
-	// Print '21' for points.y without using rune() or extra logic
-	z01.PrintRune('2')
-	z01.PrintRune('1')
+	// Print points.y dynamically (21)
+	printNumber(points.y)
 
 	// Print newline
 	z01.PrintRune('\n')
