@@ -1,15 +1,13 @@
 package piscine
 
-func Compact(ptr *[]string) int {
-	original := *ptr
-	compacted := []string{}
-
-	for _, v := range original {
-		if v != "" {
-			compacted = append(compacted, v)
-		}
+func JumpOver(str string) string {
+	if len(str) < 3 {
+		return "\n"
 	}
 
-	*ptr = compacted
-	return len(compacted)
+	result := ""
+	for i := 2; i < len(str); i += 3 {
+		result += string(str[i])
+	}
+	return result + "\n"
 }
