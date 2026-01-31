@@ -1,28 +1,18 @@
 package piscine
 
-func isSpace(r rune) bool {
-	return r == ' ' || r == '\t' || r == '\n' || r == '\r' || r == '\v' || r == '\f'
-}
-
 func ShoppingSummaryCounter(str string) map[string]int {
 	result := make(map[string]int)
-	word := make([]rune, 0)
+	word := ""
 
-	flush := func() {
-		if len(word) > 0 {
-			result[string(word)]++
-			word = word[:0]
-		}
-	}
-
-	for _, r := range str {
-		if isSpace(r) {
-			flush()
+	for i := 0; i < len(str); i++ {
+		if str[i] == ' ' {
+			result[word]++
+			word = ""
 		} else {
-			word = append(word, r)
+			word += string(str[i])
 		}
 	}
 
-	flush()
+	result[word]++
 	return result
 }
