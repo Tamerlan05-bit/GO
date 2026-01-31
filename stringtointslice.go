@@ -1,7 +1,11 @@
 package piscine
 
 func StringToIntSlice(str string) []int {
-	result := []int{}
+	if str == "" {
+		return nil
+	}
+
+	var result []int
 	for _, r := range str {
 		result = append(result, int(r))
 	}
