@@ -15,7 +15,7 @@ func ShoppingSummaryCounter(str string) map[string]int {
 		}
 	}
 
-	// последнее слово (если строка не заканчивается пробелом)
+	// добавляем последнее слово
 	if word != "" {
 		result[word]++
 	}
