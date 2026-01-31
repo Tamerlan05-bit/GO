@@ -9,6 +9,5 @@ func JumpOver(str string) string {
 	for i := 2; i < len(str); i += 3 {
 		result += string(str[i])
 	}
-
 	return result + "\n"
 }
