@@ -1,20 +1,11 @@
 package piscine
 
-type NodeL struct {
-	Data interface{}
-	Next *NodeL
-}
-
-type List struct {
-	Head *NodeL
-	Tail *NodeL
-}
+// types are already defined in your other files, so we skip them here
 
 func ListSize(l *List) int {
 	count := 0
 	current := l.Head
 
-	// Traverse the list until the end
 	for current != nil {
 		count++
 		current = current.Next
