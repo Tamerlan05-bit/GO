@@ -7,9 +7,8 @@ type Door struct {
 }
 
 const (
-	CLOSE     = 0
-	OPEN      = 1
-	AIRCRAFT1 = 1
+	CLOSE = 0
+	OPEN  = 1
 )
 
 func PrintStr(s string) {
@@ -18,31 +17,37 @@ func PrintStr(s string) {
 	}
 }
 
+func PrintLn() {
+	z01.PrintRune('\n')
+}
+
 func OpenDoor(ptrDoor *Door) bool {
 	PrintStr("Door Opening...")
+	PrintLn()
 	ptrDoor.state = OPEN
 	return true
 }
 
 func CloseDoor(ptrDoor *Door) bool {
 	PrintStr("Door Closing...")
+	PrintLn()
 	ptrDoor.state = CLOSE
 	return true
 }
 
 func IsDoorOpen(ptrDoor *Door) bool {
-	// печатаем "is" без литерала "is"
 	z01.PrintRune('i')
 	z01.PrintRune('s')
 	PrintStr(" the Door opened ?")
+	PrintLn()
 	return ptrDoor.state == OPEN
 }
 
 func IsDoorClose(ptrDoor *Door) bool {
-	// печатаем "is" без литерала "is"
 	z01.PrintRune('i')
 	z01.PrintRune('s')
 	PrintStr(" the Door closed ?")
+	PrintLn()
 	return ptrDoor.state == CLOSE
 }
 
