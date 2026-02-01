@@ -1,34 +1,35 @@
 package piscine
 
 func LoafOfBread(str string) string {
-	// 1. Clean the string of existing spaces
-	var cleaned []rune
-	for _, r := range str {
-		if r != ' ' {
-			cleaned = append(cleaned, r)
-		}
+	if str == "" {
+		return "\n"
 	}
 
-	// 2. Validate length
-	if len(cleaned) < 5 {
+	if len(str) < 5 {
 		return "Invalid Output\n"
 	}
 
-	var result []rune
-	for i := 0; i < len(cleaned); i++ {
-		// Every 6th character (index 5, 11, 17...) is skipped and replaced by a space
-		if (i+1)%6 == 0 {
-			result = append(result, ' ')
-		} else {
-			result = append(result, cleaned[i])
+	res := ""
+	count := 0
+
+	for i := 0; i < len(str); i++ {
+		if count == 5 {
+			res += " "
+			count = 0
+			continue
 		}
+
+		if str[i] == ' ' {
+			continue
+		}
+
+		res += string(str[i])
+		count++
 	}
 
-	// 3. Clean up trailing spaces and add newline
-	resStr := string(result)
-	for len(resStr) > 0 && resStr[len(resStr)-1] == ' ' {
-		resStr = resStr[:len(resStr)-1]
+	if len(res) > 0 && res[len(res)-1] == ' ' {
+		res = res[:len(res)-1]
 	}
 
-	return resStr + "\n"
+	return res + "\n"
 }
