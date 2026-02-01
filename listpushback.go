@@ -23,7 +23,6 @@ func ListPushBack(l *List, data interface{}) {
 
 	// 3. If not empty, link the current Tail to the new node
 	l.Tail.Next = newNode
-	
 	// 4. Update the Tail pointer to the new end of the list
 	l.Tail = newNode
 }
