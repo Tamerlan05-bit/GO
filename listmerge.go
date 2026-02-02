@@ -1,18 +1,22 @@
 package piscine
 
-func ListMerge(l1 *List, l2 *List) {
-	if l1 == nil || l2 == nil || l2.Head == nil {
-		return
+type NodeI struct {
+	Data int
+	Next *NodeI
+}
+
+func ListSort(l *NodeI) *NodeI {
+	if l == nil {
+		return nil
 	}
 
-	// Если первый список пуст
-	if l1.Head == nil {
-		l1.Head = l2.Head
-		l1.Tail = l2.Tail
-		return
+	for i := l; i != nil; i = i.Next {
+		for j := i.Next; j != nil; j = j.Next {
+			if i.Data > j.Data {
+				i.Data, j.Data = j.Data, i.Data
+			}
+		}
 	}
 
-	// Присоединяем второй список к хвосту первого
-	l1.Tail.Next = l2.Head
-	l1.Tail = l2.Tail
+	return l
 }
