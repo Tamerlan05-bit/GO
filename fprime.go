@@ -5,52 +5,22 @@ import (
 	"strconv"
 )
 
-func main() {
-	if len(os.Args) != 2 {
+func FPrime(n int) {
+	if n <= 1 {
 		return
 	}
-
-	n, err := strconv.Atoi(os.Args[1])
-	if err != nil || n <= 1 {
-		return
-	}
-
+	div := 2
 	first := true
-	for i := 2; i*i <= n; i++ {
-		for n%i == 0 {
+	for n > 1 {
+		for n%div == 0 {
 			if !first {
 				os.Stdout.Write([]byte("*"))
 			}
-			os.Stdout.Write([]byte(Itoa(i)))
-			n /= i
+			os.Stdout.Write([]byte(strconv.Itoa(div)))
+			n /= div
 			first = false
 		}
-	}
-
-	if n > 1 {
-		if !first {
-			os.Stdout.Write([]byte("*"))
-		}
-		os.Stdout.Write([]byte(Itoa(n)))
+		div++
 	}
 	os.Stdout.Write([]byte("\n"))
-}
-
-func Itoa(n int) string {
-	if n == 0 {
-		return "0"
-	}
-
-	str := ""
-	if n < 0 {
-		str = "-"
-		n = -n
-	}
-
-	digits := ""
-	for n > 0 {
-		digits = string('0'+n%10) + digits
-		n /= 10
-	}
-	return str + digits
 }
